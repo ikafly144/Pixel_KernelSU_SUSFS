@@ -164,6 +164,8 @@ all_variants=["android12-5.10","android13-5.10","android13-5.15","android14-5.15
 def kbv_to_variant(kbv):
     if ".x-android" in kbv:
         kv, av = kbv.split(".x-android", 1)
+        if av.endswith("-pixel"):
+            av = av[:-len("-pixel")]
         v = f"android{av}-{kv}"
         return v if v in all_variants else ""
     return ""

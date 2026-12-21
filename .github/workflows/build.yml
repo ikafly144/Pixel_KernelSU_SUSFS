@@ -81,6 +81,16 @@ on:
         required: false
         type: string
         default: ""
+      kernel_source:
+        description: "Custom kernel source configuration JSON"
+        required: false
+        type: string
+        default: ""
+      kernel_ref:
+        description: "Git ref/branch/tag for custom kernel source"
+        required: false
+        type: string
+        default: ""
 
 jobs:
   build-gki:
@@ -173,7 +183,10 @@ jobs:
           version: ${{ inputs.version }}
           android_version: ${{ inputs.android_version }}
           kernel_version: ${{ inputs.kernel_version }}
+          sublevel: ${{ inputs.sublevel }}
           os_patch_level: ${{ inputs.os_patch_level }}
+          kernel_source: ${{ inputs.kernel_source }}
+          kernel_ref: ${{ inputs.kernel_ref }}
 
       - name: Initialize Config Fragment
         uses: ./.github/actions/initialize-config-fragment
