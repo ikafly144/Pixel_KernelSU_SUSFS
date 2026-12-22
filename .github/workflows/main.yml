@@ -828,7 +828,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download manager cross-blob
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: manager-apks
           path: manager_apks
@@ -1277,7 +1277,7 @@ jobs:
       # picture with per-leg failure marks.
       - name: Download BuildInfo artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: '*-BuildInfo'
           path: /tmp/buildinfo
@@ -1563,7 +1563,7 @@ jobs:
 
     steps:
       - name: Download Misc Artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: ./downloaded-artifacts
           pattern: "*-Rejects"
@@ -1865,7 +1865,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Download release notes (single source)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-notes-preview
           path: .
@@ -1888,7 +1888,7 @@ jobs:
           echo "Release body OK ($(wc -l < release_body.md) lines)"
 
       - name: Download Manager APK zips
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets/manager
           pattern: "*.apk"
@@ -1898,49 +1898,49 @@ jobs:
       # pattern ('*-AnyKernel3') silently truncates: run 34015449465
       # downloaded only 495/591 artifacts, so r20 shipped 500/596 assets.
       - name: Download AnyKernel3 (5.10 android12)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "5.10.*-android12-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.10 android13)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "5.10.*-android13-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.15 android13)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "5.15.*-android13-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.15 android14)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "5.15.*-android14-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.1 android14)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "6.1.*-android14-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.6 android15)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "6.6.*-android15-*-AnyKernel3"
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.12 android16)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "6.12.*-android16-*-AnyKernel3"
@@ -2008,7 +2008,7 @@ jobs:
           fi
 
       - name: Download NoMount metamodule
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: "*NoMount-Metamodule*"
@@ -2208,7 +2208,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download release notes preview
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-notes-preview
           path: nightly
@@ -2229,56 +2229,56 @@ jobs:
       # broad pattern silently truncates on runs this large
       # (run 34015449465: 495/591 artifacts).
       - name: Download AnyKernel3 (5.10 android12)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '5.10.*-android12-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.10 android13)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '5.10.*-android13-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.15 android13)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '5.15.*-android13-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (5.15 android14)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '5.15.*-android14-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.1 android14)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '6.1.*-android14-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.6 android15)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '6.6.*-android15-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download AnyKernel3 (6.12 android16)
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '6.12.*-android16-*-AnyKernel3'
           merge-multiple: false
 
       - name: Download NoMount metamodule
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           pattern: '*NoMount-Metamodule*'

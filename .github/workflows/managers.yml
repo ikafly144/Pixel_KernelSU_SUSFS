@@ -469,7 +469,7 @@ jobs:
       - name: Download ksud aarch64 (Next/pershoot, like upstream)
         if: steps.gate.outputs.run == 'true' && (matrix.flavor == 'next' || matrix.flavor == 'next-susfs')
         continue-on-error: true
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: ksud-${{ matrix.flavor }}-aarch64-linux-android
           path: /tmp/ksud-dl-aarch64
@@ -477,7 +477,7 @@ jobs:
       - name: Download ksud x86_64 (Next/pershoot, like upstream)
         if: steps.gate.outputs.run == 'true' && (matrix.flavor == 'next' || matrix.flavor == 'next-susfs')
         continue-on-error: true
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: ksud-${{ matrix.flavor }}-x86_64-linux-android
           path: /tmp/ksud-dl-x86_64
@@ -695,7 +695,7 @@ jobs:
       apk_list: ${{ steps.scan.outputs.apk_list }}
     steps:
       - name: Download all source-built manager artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: manager-apks-src-*
           path: manager_apks
@@ -758,7 +758,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download manager cross-blob
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: manager-apks
           path: manager_apks
